@@ -1,0 +1,35 @@
+name: Offline checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install development dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: python -m ruff check src tests
+      - name: Type check
+        run: python -m pyright
+      - name: Offline tests
+        run: python -m pytest -q
+      - name: Validate demo configuration
+        run: python -m contextzen doctor
+      - name: Exercise fixture adapters
+        run: python -m contextzen demo
+      - name: Build source and wheel distributions
+        run: python -m build

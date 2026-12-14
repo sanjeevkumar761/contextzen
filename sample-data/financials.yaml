@@ -1,0 +1,31 @@
+version: financial-demo-1
+rows:
+  - {company: Microsoft, period: 2026-Q2, revenue: "100000", earnings: "20000", currency: USD, unit: millions, published_at: 2026-07-20, collection: company-financials, access_group: research-demo}
+  - {company: Microsoft, period: 2026-Q3, revenue: "110000", earnings: "24200", currency: USD, unit: millions, published_at: 2026-10-20, collection: company-financials, access_group: research-demo}
+  - {company: Microsoft, period: 2026-Q4, revenue: "150000", earnings: "40000", currency: USD, unit: millions, published_at: 2027-01-20, collection: company-financials, access_group: research-demo}
+  - {company: ZeroBase Demo, period: 2026-Q2, revenue: "0", earnings: "0", currency: USD, unit: millions, published_at: 2026-07-20, collection: company-financials, access_group: research-demo}
+  - {company: ZeroBase Demo, period: 2026-Q3, revenue: "100", earnings: "10", currency: USD, unit: millions, published_at: 2026-10-20, collection: company-financials, access_group: research-demo}
+  - {company: Loss Demo, period: 2026-Q2, revenue: "100", earnings: "-10", currency: USD, unit: millions, published_at: 2026-07-20, collection: company-financials, access_group: research-demo}
+  - {company: Loss Demo, period: 2026-Q3, revenue: "120", earnings: "5", currency: USD, unit: millions, published_at: 2026-10-20, collection: company-financials, access_group: research-demo}
+  - {company: Restricted Demo, period: 2026-Q2, revenue: "777", earnings: "77", currency: USD, unit: millions, published_at: 2026-07-20, collection: company-financials, access_group: executives}
+  - {company: Restricted Demo, period: 2026-Q3, revenue: "888", earnings: "88", currency: USD, unit: millions, published_at: 2026-10-20, collection: company-financials, access_group: executives}
+documents:
+  - id: financial-method
+    title: Financial Definitions and Comparison Rules
+    content: >
+      This entire financial dataset is SYNTHETIC, not actual Microsoft financial
+      statements, earnings estimates, or investment advice. Periods are CALENDAR
+      quarters. All monetary values are USD millions. Earnings means net income,
+      not EPS, EBIT, or EBITDA. Net margin = net income / revenue * 100.
+      Growth = (current - comparison) / comparison * 100; show undefined when
+      the comparison is zero or negative. Margin change is current margin minus
+      comparison margin in percentage points. Zero revenue makes margin undefined.
+      Round final values to two decimals using half-up rounding, not intermediate
+      margins. Only compare matching currencies and units; never assume missing
+      data is zero. Publication dates, access groups, and collections restrict rows.
+      Microsoft Q2/Q3, ZeroBase Demo, and Loss Demo are synthetic exercises.
+    source_url: https://example.invalid/financials/method
+    allowed_groups: [research-demo]
+    collection: company-financials
+    subject: Financial Method
+    published_at: 2026-12-01

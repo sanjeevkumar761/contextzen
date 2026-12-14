@@ -1,0 +1,40 @@
+mode: fixture
+fixture_file: sample-data/research.yaml
+plugins:
+  - plugins/investment-research
+  - plugins/company-financial-analysis
+financial_fixture_file: sample-data/financials.yaml
+reference_date: 2026-12-11
+principal:
+  id: demo-research-user
+  groups: [research-demo]
+  collections: [investment-research, company-financials]
+search:
+  binding: operational-documents
+  endpoint_env: AZURE_SEARCH_ENDPOINT
+  index_name: contextzen-research-reports
+  fields:
+    id: id
+    title: title
+    content: content
+    source_url: source_url
+    groups: allowed_groups
+    collection: collection
+    subject: subject
+    published_at: published_at
+  top_k: 5
+wren:
+  binding: report-catalog
+  endpoint: https://cloud.getwren.ai/api/v1/generate_sql
+  api_key_env: WREN_API_KEY
+  project_id_env: WREN_PROJECT_ID
+  database: sample-data/research.db
+limits:
+  max_tool_calls: 16
+  request_timeout_seconds: 120
+parallel:
+  enabled: false
+  max_workers: 3
+  max_total_tool_calls: 40
+  worker_timeout_seconds: 60
+  worker_max_tool_calls: 10

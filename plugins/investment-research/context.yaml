@@ -1,0 +1,20 @@
+contexts:
+  - id: research-method
+    name: Research Method and Source Coverage
+    summary: Research scope, evidence standards, subject names, freshness, and limitations.
+    when_to_use: Read before a research task to establish source scope and evidence rules.
+    kind: document
+    binding: operational-documents
+    document_id: research-method
+  - id: research-reports
+    name: Internal Research Reports
+    summary: Authorized research document text with publication dates and source references.
+    when_to_use: Search for evidence or read a report document returned by the catalog.
+    kind: search
+    binding: operational-documents
+  - id: report-catalog
+    name: Research Report Catalog
+    summary: Authorized report metadata with company/subject, publisher, and publication date.
+    when_to_use: Find the latest reports; use database sorting, not search relevance, for last N.
+    kind: analytics
+    binding: report-catalog

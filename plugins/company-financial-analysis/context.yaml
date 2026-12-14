@@ -1,0 +1,14 @@
+contexts:
+  - id: financial-method
+    name: Financial Definitions and Comparison Rules
+    summary: Revenue, net income, net margins, units, and zero/negative-baseline rules.
+    when_to_use: Read before comparing company financial performance.
+    kind: document
+    binding: operational-documents
+    document_id: financial-method
+  - id: company-financials
+    name: Company Financial Statements
+    summary: Synthetic calendar-quarter revenue and net income in USD millions.
+    when_to_use: Compare a company's numerical financial performance across explicit quarters.
+    kind: analytics
+    binding: company-financials

@@ -1,0 +1,17 @@
+id: investment-research
+name: Investment Research
+version: 1.0.0
+description: >
+  Find internal research reports and assess geopolitical developments using
+  attributable, dated evidence. Read-only research, not personalized investment advice.
+skills:
+  - id: find-reports
+    description: Find the latest reports about a company or research subject, such as Microsoft.
+    path: skills/find-reports.md
+  - id: assess-situation
+    description: Assess whether a geopolitical situation is stabilizing using dated, conflicting evidence.
+    path: skills/assess-situation.md
+  - id: review-company
+    description: Review company research conclusions and seek counterevidence, risks, and coverage gaps.
+    path: skills/review-company.md
+context: context.yaml

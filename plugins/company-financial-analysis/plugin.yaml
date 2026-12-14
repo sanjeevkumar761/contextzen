@@ -1,0 +1,12 @@
+id: company-financial-analysis
+name: Company Financial Analysis
+version: 1.0.0
+description: >
+  Compare a company's revenue, earnings (net income), and net profit margins
+  across explicit reporting periods using approved, deterministic calculations.
+  Separate from finding research reports or assessing geopolitical events.
+skills:
+  - id: compare-financials
+    description: Compare revenue, earnings/net income, growth, and net margins between two quarters.
+    path: skills/compare-financials.md
+context: context.yaml
